@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma web de mapeo unicode</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="header-actions">
+        <button id="themeToggle" class="btn-icon">🌙</button>
+    </div>
+
+    <div class="container server-banner">
+        <div class="banner-content">
+            <img src="imagenes/server-icon.png" alt="PueblitoMayico" class="server-logo">
+            <div class="server-info">
+                <span class="badge">Servidor Survival Custom</span>
+                <h3 class="server-name">Pueblito Mayico</h3>
+                <p class="server-desc">¡Únete a la mejor comunidad de Survival! Soporte para Java y Bedrock 1.20+</p>
+                <div class="server-ip-box">
+                    <code id="serverIp">mc.pueblitomayico.lat:33207</code>
+                    <button class="btn-copy-ip" onclick="copiarIP()">Copiar IP</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>🌍 Traductor</h2>
+
+        <div class="select-group">
+            <div style="flex: 1;">
+                <label for="idiomaOrigen">Idioma original:</label>
+                <select id="idiomaOrigen">
+                    <option value="en">Inglés (EN)</option>
+                    <option value="es">Español (ES)</option>
+                </select>
+            </div>
+            <div style="flex: 1;">
+                <label for="idiomaDestino">Traducir al:</label>
+                <select id="idiomaDestino">
+                    <option value="es">Español (ES)</option>
+                    <option value="en">Inglés (EN)</option>
+                </select>
+            </div>
+        </div>
+
+        <label for="textoTraducir">Texto a traducir:</label>
+        <input type="text" id="textoTraducir" placeholder="Empieza a escribir aquí...">
+
+        <div class="status-container">
+            <label class="checkbox-label">
+                <input type="checkbox" id="autoEnviarVersalitas">
+                🪄 Convertir automaticamente a Versalitas
+            </label>
+            <span id="loadingMsg">✨ Traduciendo...</span>
+        </div>
+
+        <label for="resultadoTraduccion" style="margin-top: 15px;">Resultado:</label>
+        <input type="text" id="resultadoTraduccion" readonly placeholder="La traducción aparecerá mágicamente aquí...">
+
+        <div class="btn-group">
+            <button class="btn-secondary" id="btnPasarVersalitas">⬇️ Pasar a Versalitas</button>
+            <button class="btn-secondary" id="btnPasarDegradado">⬇️ Pasar a Degradado</button>
+        </div>
+    </div>
+
+    <div class="container" id="symbolsContainer">
+        <h2 id="toggleSymbols"
+            style="cursor: pointer; justify-content: space-between; border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+            <span>⚔️ Símbolos compatibles con Java y Bedrock</span>
+            <span id="symbolsArrow" style="font-size: 16px; color: var(--text-muted);">▼</span>
+        </h2>
+
+        <div id="symbolsContent">
+            <div style="border-top: 2px solid rgba(0,0,0,0.05); margin-top: 15px; padding-top: 15px;">
+                <p style="font-size: 13px; color: var(--text-muted); margin-top: -5px; margin-bottom: 15px;">Haz clic en
+                    cualquier símbolo para copiarlo.</p>
+
+                <div class="symbol-category">Estrellas</div>
+                <div class="symbol-grid" id="grid-stars"></div>
+
+                <div class="symbol-category">Corazones</div>
+                <div class="symbol-grid" id="grid-hearts"></div>
+
+                <div class="symbol-category">Punteros</div>
+                <div class="symbol-grid" id="grid-arrows"></div>
+
+                <div class="symbol-category">Figuras</div>
+                <div class="symbol-grid" id="grid-shapes"></div>
+
+                <div class="symbol-category">Otros</div>
+                <div class="symbol-grid" id="grid-misc"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>📝 Versalitas</h2>
+
+        <label for="textoSimple">Texto a convertir:</label>
+        <textarea id="textoSimple" placeholder="Ejemplo: ★ protecciones ★"></textarea>
+
+        <label for="resultadoSimple">Resultado generado:</label>
+        <textarea id="resultadoSimple" readonly placeholder="★ ᴘʀᴏᴛᴇᴄᴄɪᴏɴᴇs ★"></textarea>
+
+        <button id="btnCopiarTexto">📋 Copiar</button>
+    </div>
+
+    <div class="container">
+        <h2>🎨 Degradados Especiales</h2>
+
+        <div class="saved-colors-area">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <label style="margin:0; font-weight: bold; color: var(--text-main);">Tus Combinaciones:</label>
+                <button class="btn-icon" id="btnGuardarColor">💾 Guardar Actual</button>
+            </div>
+            <div class="swatch-container" id="listaDegradados"></div>
+        </div>
+
+        <label>Texto:</label>
+        <input type="text" id="linea1" placeholder="Ejemplo: protecciones" style="margin-bottom: 15px;">
+
+        <div class="row">
+            <div class="col-flex">
+                <label>Color Izquierdo</label>
+                <input type="color" id="c1" value="#00d2ff">
+            </div>
+            <div class="col-auto">
+                <button class="btn-icon" id="btnInvertir" title="Invertir colores">🔄 Invertir</button>
+            </div>
+            <div class="col-flex">
+                <label>Color Derecho</label>
+                <input type="color" id="c2" value="#3a7bd5">
+            </div>
+        </div>
+
+        <label class="checkbox-label" style="margin-bottom: 20px;">
+            <input type="checkbox" id="checkNegrita" checked>
+            🔠 Texto en Negrita (Bold)
+        </label>
+
+        <label>Previsualización:</label>
+        <div class="preview-box">
+            <span id="vistaPreviaVisual" class="gradient-text">ᴛᴇxᴛᴏ ᴅᴇ ᴇᴊᴇᴍᴘʟᴏ</span>
+        </div>
+
+        <label for="resultadoDegradado">Código Final:</label>
+        <input type="text" id="resultadoDegradado" readonly placeholder="<gradient:#00D2FF:#3A7BD5> ...">
+
+        <button id="btnCopiarDegradado" style="margin-top: 20px;">📋 Copiar Código Completo</button>
+    </div>
+    <footer>
+    <div class="footer-content">
+        <div class="footer-info">
+            <span class="footer-logo">✨</span>
+            <p>Plataforma Web de Mapeo Unicode</p>
+        </div>
+        <div class="footer-links">
+            <a href="#">Soporte</a>
+            <a href="#">Comunidad</a>
+            <a href="#">Términos</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026. Yoel Hdz.</p>
+    </div>
+</footer>
+    <script src="script.js"></script>
+</body>
+    
+
+</html>

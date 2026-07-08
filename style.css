@@ -1,0 +1,625 @@
+/* VARIABLES GLOBALES (MODO CLARO POR DEFECTO) */
+:root {
+    --text-main: #2d3436;
+    --text-muted: #555555;
+    --primary-btn: linear-gradient(135deg, #6e8efb, #a777e3);
+    --primary-hover: linear-gradient(135deg, #5b7cf0, #9666d3);
+    --secondary-btn: rgba(232, 232, 237, 0.8);
+    --secondary-hover: rgba(210, 210, 215, 0.9);
+    --border-color: rgba(0, 0, 0, 0.1);
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --bg-gradient: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --preview-bg: #1e272e;
+    --preview-border: #2f3640;
+    --symbol-btn-bg: rgba(255, 255, 255, 0.7);
+    --row-bg: rgba(255, 255, 255, 0.5);
+}
+
+/* VARIABLES MODO OSCURO */
+body.dark-mode {
+    --text-main: #f5f6fa;
+    --text-muted: #b2bec3;
+    --secondary-btn: rgba(47, 54, 64, 0.8);
+    --secondary-hover: rgba(53, 59, 72, 0.9);
+    --border-color: rgba(255, 255, 255, 0.15);
+    --card-bg: rgba(30, 39, 46, 0.85);
+    --bg-gradient: linear-gradient(-45deg, #192a56, #273c75, #1e272e, #2f3640);
+    --input-bg: rgba(47, 54, 64, 0.9);
+    --preview-bg: #000000;
+    --preview-border: #485460;
+    --symbol-btn-bg: rgba(47, 54, 64, 0.7);
+    --row-bg: rgba(0, 0, 0, 0.2);
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px 20px 40px 20px;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    transition: background 0.5s ease;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.header-actions {
+    width: 100%;
+    max-width: 650px;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.container {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 650px;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.container:hover { transform: translateY(-2px); }
+
+h2 {
+    margin-top: 0;
+    font-size: 22px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.select-group { display: flex; gap: 15px; margin-bottom: 5px; }
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    margin-top: 15px;
+    color: var(--text-main);
+}
+
+textarea, input[type="text"], select {
+    width: 100%;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-sizing: border-box;
+    background: var(--input-bg);
+    color: var(--text-main);
+    transition: all 0.3s;
+}
+
+textarea:focus, input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: #a777e3;
+    box-shadow: 0 0 0 3px rgba(167, 119, 227, 0.2);
+}
+
+textarea { height: 70px; resize: vertical; }
+
+textarea[readonly], input[readonly] {
+    background-color: var(--secondary-btn);
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    background: var(--row-bg);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 15px;
+}
+
+.col-flex { flex: 1; display: flex; flex-direction: column; }
+.col-auto { display: flex; align-items: center; justify-content: center; padding-top: 25px; }
+
+input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 0;
+    background: none;
+}
+
+.btn-group { display: flex; gap: 10px; margin-top: 15px; }
+
+button {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    background: var(--primary-btn);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+}
+
+button:hover { 
+    background: var(--primary-hover); 
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+button:active { transform: translateY(1px); }
+
+button.btn-secondary { background: var(--secondary-btn); color: var(--text-main); box-shadow: none;}
+button.btn-secondary:hover { background: var(--secondary-hover); }
+
+.btn-icon {
+    background: var(--secondary-btn);
+    color: var(--text-main);
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: none;
+    font-weight: bold;
+}
+.btn-icon:hover { background: var(--secondary-hover); }
+
+.preview-box {
+    width: 100%;
+    min-height: 80px;
+    padding: 20px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    background-color: var(--preview-bg);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: break-word;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.3);
+    border: 2px solid var(--preview-border);
+}
+
+.gradient-text {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+    word-break: break-word;
+}
+
+.status-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+#loadingMsg { 
+    font-size: 13px; 
+    font-weight: bold;
+    color: #6e8efb; 
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.saved-colors-area {
+    background: var(--row-bg);
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.swatch-container { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+
+.swatch {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.swatch:hover { transform: scale(1.15) rotate(5deg); }
+
+.delete-swatch {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ff4757;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text-main);
+    padding: 10px;
+    background: var(--row-bg);
+    border-radius: 8px;
+}
+.checkbox-label input { width: auto; margin-right: 10px; transform: scale(1.2); }
+
+.symbol-category {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: 15px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.symbol-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.symbol-btn {
+    background: var(--symbol-btn-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 18px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-main);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    padding: 0;
+}
+
+.symbol-btn:hover {
+    background: var(--card-bg);
+    transform: scale(1.15);
+    border-color: #a777e3;
+    box-shadow: 0 4px 10px rgba(167, 119, 227, 0.2);
+    z-index: 2;
+}
+
+.symbol-btn:active { transform: scale(0.95); }
+
+.collapsed { display: none; }
+
+/* ========================================================= */
+/* --- ESTILOS DEL BANNER DE ANUNCIO --- */
+/* ========================================================= */
+
+.server-banner {
+    border: 2px solid rgba(167, 119, 227, 0.4); /* Borde morado sutil para destacar */
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Línea brillante decorativa en la parte superior */
+.server-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 4px;
+    background: var(--primary-btn);
+}
+
+.banner-content {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.server-logo {
+    width: 85px;
+    height: 85px;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.server-info {
+    flex: 1;
+}
+
+.badge {
+    font-size: 10px;
+    text-transform: uppercase;
+    background: var(--primary-btn);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.server-name {
+    margin: 8px 0 5px 0;
+    font-size: 22px;
+    color: var(--text-main);
+}
+
+.server-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 12px 0;
+    line-height: 1.4;
+}
+
+.server-ip-box {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 6px 6px 6px 15px;
+    justify-content: space-between;
+}
+
+.server-ip-box code {
+    font-family: monospace;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+
+.btn-copy-ip {
+    width: auto;
+    padding: 8px 15px;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ========================================================= */
+/* --- DISEÑO RESPONSIVE PARA DISPOSITIVOS MÓVILES --- */
+/* ========================================================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px 10px 30px 10px; /* Reducimos el espacio vacío lateral */
+    }
+
+    .container {
+        padding: 20px; /* Tarjetas con menos margen interno */
+        border-radius: 15px;
+    }
+
+    /* Apilamos los selectores de idioma uno sobre otro */
+    .select-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Apilamos la sección de colores (Izquierda - Botón - Derecha) */
+    .row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .col-auto {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    .col-auto .btn-icon {
+        width: 100%; /* Botón de invertir a lo ancho */
+    }
+
+    /* Apilamos los botones de envío */
+    .btn-group {
+        flex-direction: column;
+    }
+
+    /* Ajustes para evitar que la interfaz se rompa con textos largos */
+    .gradient-text {
+        font-size: 22px; /* Letra ligeramente más pequeña */
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    /* Ajustamos el estado de carga y el checkbox */
+    .status-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .checkbox-label {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Área de colores guardados para móviles */
+    .saved-colors-area > div {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .saved-colors-area .btn-icon {
+        width: 100%;
+    }
+
+    /* Ajustes del Banner para móviles */
+    .banner-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .server-ip-box {
+        justify-content: center;
+        gap: 15px;
+    }
+}
+```css
+/* ========================================================= */
+/* --- ESTILOS DEL FOOTER --- */
+/* ========================================================= */
+
+.site-footer {
+    width: 100%;
+    max-width: 650px;
+    margin-top: 10px;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+}
+
+.footer-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.footer-logo {
+    font-size: 20px;
+    background: var(--row-bg);
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.footer-links a:hover {
+    color: #a777e3;
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    background: var(--row-bg);
+    padding: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+}
+
+/* ========================================================= */
+/* --- DISEÑO RESPONSIVE PARA EL FOOTER (MÓVILES) --- */
+/* ========================================================= */
+
+@media (max-width: 600px) {
+    .site-footer {
+        border-radius: 15px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        gap: 20px;
+    }
+    
+    .footer-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        border-top: 1px dashed var(--border-color);
+        padding-top: 20px;
+    }
+    
+    .footer-links a {
+        display: block;
+        padding: 12px 0;
+        background: var(--row-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        font-weight: bold;
+    }
+    
+    .footer-links a:hover {
+        transform: none;
+        background: var(--secondary-hover);
+    }
+}
+```
