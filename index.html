@@ -1,177 +1,443 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plataforma web de mapeo unicode</title>
+    <title>Pueblito Mayico — Plataforma Web de Mapeo Unicode</title>
+    <link rel="icon" type="image/png" href="imagenes/server-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <script>if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');</script>
 
-    <div class="header-actions">
-        <button id="themeToggle" class="btn-icon">🌙</button>
-    </div>
+    <!-- Escena atmosférica y profundidad 3D inspirada en Minecraft -->
+    <div class="mc-scene" aria-hidden="true">
+        <div class="mc-atmosphere"></div>
+        <div class="mc-chunk-grid"></div>
+        <canvas id="mcParticles" class="mc-particles"></canvas>
 
-    <div class="container server-banner">
-        <div class="banner-content">
-            <img src="imagenes/server-icon.png" alt="PueblitoMayico" class="server-logo">
-            <div class="server-info">
-                <span class="badge">Servidor Survival Custom</span>
-                <h3 class="server-name">Pueblito Mayico</h3>
-                <p class="server-desc">¡Únete a la mejor comunidad de Survival! Soporte para Java y Bedrock 1.20+</p>
-                <div class="server-ip-box">
-                    <code id="serverIp">mc.pueblitomayico.lat:33207</code>
-                    <button class="btn-copy-ip" onclick="copiarIP()">Copiar IP</button>
+        <div class="mc-voxel-layer">
+            <div class="mc-voxel voxel-pos-1 voxel-moss" data-depth="0.62">
+                <div class="mc-voxel-bob">
+                    <div class="voxel-cube">
+                        <div class="voxel-face face-front"></div>
+                        <div class="voxel-face face-back"></div>
+                        <div class="voxel-face face-right"></div>
+                        <div class="voxel-face face-left"></div>
+                        <div class="voxel-face face-top"></div>
+                        <div class="voxel-face face-bottom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mc-voxel voxel-pos-2 voxel-prismarine" data-depth="0.48">
+                <div class="mc-voxel-bob">
+                    <div class="voxel-cube">
+                        <div class="voxel-face face-front"></div>
+                        <div class="voxel-face face-back"></div>
+                        <div class="voxel-face face-right"></div>
+                        <div class="voxel-face face-left"></div>
+                        <div class="voxel-face face-top"></div>
+                        <div class="voxel-face face-bottom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mc-voxel voxel-pos-3 voxel-deepslate" data-depth="0.28">
+                <div class="mc-voxel-bob">
+                    <div class="voxel-cube">
+                        <div class="voxel-face face-front"></div>
+                        <div class="voxel-face face-back"></div>
+                        <div class="voxel-face face-right"></div>
+                        <div class="voxel-face face-left"></div>
+                        <div class="voxel-face face-top"></div>
+                        <div class="voxel-face face-bottom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mc-voxel voxel-pos-4 voxel-copper" data-depth="0.78">
+                <div class="mc-voxel-bob">
+                    <div class="voxel-cube">
+                        <div class="voxel-face face-front"></div>
+                        <div class="voxel-face face-back"></div>
+                        <div class="voxel-face face-right"></div>
+                        <div class="voxel-face face-left"></div>
+                        <div class="voxel-face face-top"></div>
+                        <div class="voxel-face face-bottom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mc-voxel voxel-pos-5 voxel-gold" data-depth="0.54">
+                <div class="mc-voxel-bob">
+                    <div class="voxel-cube">
+                        <div class="voxel-face face-front"></div>
+                        <div class="voxel-face face-back"></div>
+                        <div class="voxel-face face-right"></div>
+                        <div class="voxel-face face-left"></div>
+                        <div class="voxel-face face-top"></div>
+                        <div class="voxel-face face-bottom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mc-voxel voxel-pos-6 voxel-moss-far" data-depth="0.22">
+                <div class="mc-voxel-bob">
+                    <div class="voxel-cube">
+                        <div class="voxel-face face-front"></div>
+                        <div class="voxel-face face-back"></div>
+                        <div class="voxel-face face-right"></div>
+                        <div class="voxel-face face-left"></div>
+                        <div class="voxel-face face-top"></div>
+                        <div class="voxel-face face-bottom"></div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="container">
-        <h2>🌍 Traductor</h2>
-
-        <div class="select-group">
-            <div style="flex: 1;">
-                <label for="idiomaOrigen">Idioma original:</label>
-                <select id="idiomaOrigen">
-                    <option value="en">Inglés (EN)</option>
-                    <option value="es">Español (ES)</option>
-                </select>
+    <main class="page-shell">
+        <header class="header-actions">
+            <div class="studio-pill">
+                <span class="pixel-badge-dot" aria-hidden="true"></span>
+                <span>UNICODE STUDIO · JAVA &amp; BEDROCK</span>
             </div>
-            <div style="flex: 1;">
-                <label for="idiomaDestino">Traducir al:</label>
-                <select id="idiomaDestino">
-                    <option value="es">Español (ES)</option>
-                    <option value="en">Inglés (EN)</option>
-                </select>
+            <button type="button" id="themeToggle" class="btn-icon" aria-label="Cambiar tema">
+                <span class="theme-icon" aria-hidden="true">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+                    </svg>
+                </span>
+                <span class="theme-label">Modo Día</span>
+            </button>
+        </header>
+
+        <section class="container server-banner reveal-card" id="serverBanner">
+            <div class="banner-glare" aria-hidden="true"></div>
+            <div class="banner-content">
+                <div class="server-logo-frame">
+                    <img src="imagenes/server-icon.png" alt="Pueblito Mayico" class="server-logo">
+                </div>
+                <div class="server-info">
+                    <div class="badge-row">
+                        <span class="badge"><span class="status-dot" aria-hidden="true"></span>Servidor Survival Custom</span>
+                        <span class="version-chip">1.20+</span>
+                    </div>
+                    <h1 class="server-name">Pueblito Mayico</h1>
+                    <p class="server-desc">¡Únete a la mejor comunidad de Survival! Soporte para Java y Bedrock 1.20+</p>
+                    <div class="server-connect">
+                        <div class="edition-tabs" role="tablist" aria-label="Edición de Minecraft">
+                            <button type="button" class="edition-tab is-active" id="btnEditionJava" role="tab" aria-selected="true" data-edition="java">
+                                <span>Java</span>
+                                <span class="edition-port">:33207</span>
+                            </button>
+                            <button type="button" class="edition-tab" id="btnEditionBedrock" role="tab" aria-selected="false" data-edition="bedrock">
+                                <span>Bedrock</span>
+                                <span class="edition-port">:33157</span>
+                            </button>
+                        </div>
+                        <div class="server-ip-box" id="serverIpBox">
+                            <span class="ip-prefix" id="ipEditionBadge">JAVA</span>
+                            <code id="serverIp">mc.pueblitomayico.lat<span class="ip-port">:33207</span></code>
+                            <button type="button" class="port-chip is-hidden" id="btnCopyPort" title="Copiar puerto de Bedrock" aria-label="Copiar puerto de Bedrock 33157">
+                                <span class="port-chip-label">Puerto</span>
+                                <span class="port-chip-value" id="bedrockPortValue">33157</span>
+                            </button>
+                            <button type="button" class="btn-primary btn-copy-ip" id="btnCopyIp">Copiar IP</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <label for="textoTraducir">Texto a traducir:</label>
-        <input type="text" id="textoTraducir" placeholder="Empieza a escribir aquí...">
+        <section class="container reveal-card">
+            <h2>
+                <span class="heading-icon" aria-hidden="true">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"></path>
+                    </svg>
+                </span>
+                <span>Traductor</span>
+            </h2>
 
-        <div class="status-container">
-            <label class="checkbox-label">
-                <input type="checkbox" id="autoEnviarVersalitas">
-                🪄 Convertir automaticamente a Versalitas
+            <div class="select-group">
+                <div class="select-col">
+                    <label for="idiomaOrigen">Idioma original:</label>
+                    <select id="idiomaOrigen">
+                        <option value="en">Inglés (EN)</option>
+                        <option value="es">Español (ES)</option>
+                    </select>
+                </div>
+                <div class="select-col">
+                    <label for="idiomaDestino">Traducir al:</label>
+                    <select id="idiomaDestino">
+                        <option value="es">Español (ES)</option>
+                        <option value="en">Inglés (EN)</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="textoTraducir">Texto a traducir:</label>
+            <input type="text" id="textoTraducir" placeholder="Empieza a escribir aquí...">
+
+            <div class="status-container">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="autoEnviarVersalitas">
+                    <span>Convertir automáticamente a Versalitas</span>
+                </label>
+                <span id="loadingMsg">
+                    <span class="loading-cube" aria-hidden="true"></span>
+                    <span>Traduciendo...</span>
+                </span>
+            </div>
+
+            <label for="resultadoTraduccion" class="label-spaced">Resultado:</label>
+            <input type="text" id="resultadoTraduccion" readonly placeholder="La traducción aparecerá aquí...">
+
+            <div class="btn-group">
+                <button type="button" class="btn-secondary" id="btnPasarVersalitas">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                        <path d="M12 4v14M6 12l6 6 6-6"></path>
+                    </svg>
+                    <span>Pasar a Versalitas</span>
+                </button>
+                <button type="button" class="btn-secondary" id="btnPasarDegradado">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                        <path d="M12 4v14M6 12l6 6 6-6"></path>
+                    </svg>
+                    <span>Pasar a Degradado</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="container reveal-card" id="symbolsContainer">
+            <h2 id="toggleSymbols" class="symbols-toggle" role="button" tabindex="0" aria-expanded="true" aria-controls="symbolsContent">
+                <span class="symbols-heading-left">
+                    <span class="heading-icon" aria-hidden="true">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+                            <path d="M15 4l5 5-9 9H6v-5l9-9zM4 20l4-4M13 7l4 4"></path>
+                        </svg>
+                    </span>
+                    <span>Símbolos compatibles con Java y Bedrock</span>
+                </span>
+                <span id="symbolsArrow" class="symbols-arrow" aria-hidden="true">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                        <path d="M6 9l6 6 6-6"></path>
+                    </svg>
+                </span>
+            </h2>
+
+            <div id="symbolsContent" class="symbols-collapse">
+                <div class="symbols-collapse-inner">
+                    <div class="symbols-divider">
+                        <p class="symbols-hint">Haz clic en cualquier símbolo para copiarlo al portapapeles.</p>
+
+                        <div class="symbol-category">Estrellas</div>
+                        <div class="symbol-grid" id="grid-stars"></div>
+
+                        <div class="symbol-category">Corazones</div>
+                        <div class="symbol-grid" id="grid-hearts"></div>
+
+                        <div class="symbol-category">Punteros</div>
+                        <div class="symbol-grid" id="grid-arrows"></div>
+
+                        <div class="symbol-category">Figuras</div>
+                        <div class="symbol-grid" id="grid-shapes"></div>
+
+                        <div class="symbol-category">Otros</div>
+                        <div class="symbol-grid" id="grid-misc"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container reveal-card">
+            <h2>
+                <span class="heading-icon" aria-hidden="true">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+                        <path d="M5 6h14M12 6v13M8 19h8"></path>
+                    </svg>
+                </span>
+                <span>Versalitas</span>
+            </h2>
+
+            <label for="textoSimple">Texto a convertir:</label>
+            <textarea id="textoSimple" placeholder="Ejemplo: ★ protecciones ★"></textarea>
+
+            <label for="resultadoSimple">Resultado generado:</label>
+            <textarea id="resultadoSimple" readonly placeholder="★ ᴘʀᴏᴛᴇᴄᴄɪᴏɴᴇs ★"></textarea>
+
+            <button type="button" class="btn-primary btn-spaced" id="btnCopiarTexto">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11"></rect>
+                    <path d="M5 15H4V4h11v1"></path>
+                </svg>
+                <span>Copiar</span>
+            </button>
+        </section>
+
+        <section class="container reveal-card">
+            <h2>
+                <span class="heading-icon" aria-hidden="true">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+                        <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+                        <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path>
+                    </svg>
+                </span>
+                <span>Degradados Especiales</span>
+            </h2>
+
+            <div class="format-nav-wrap">
+                <div class="format-nav-header">
+                    <label class="format-nav-label">Formato de color</label>
+                    <span id="activeFormatPattern" class="format-pattern-chip">&lt;gradient:#1:#2&gt;</span>
+                </div>
+                <nav class="format-nav" id="formatNav" role="tablist" aria-label="Formato de color">
+                    <button type="button" class="format-tab is-active" role="tab" aria-selected="true" data-format="gradient">
+                        <span class="format-tab-name">Gradient</span>
+                        <span class="format-tab-syntax">&lt;gradient&gt;</span>
+                    </button>
+                    <button type="button" class="format-tab" role="tab" aria-selected="false" data-format="nickname">
+                        <span class="format-tab-name">Nickname</span>
+                        <span class="format-tab-syntax">&amp;#rrggbb</span>
+                    </button>
+                    <button type="button" class="format-tab" role="tab" aria-selected="false" data-format="chat">
+                        <span class="format-tab-name">Chat</span>
+                        <span class="format-tab-syntax">&lt;#rrggbb&gt;</span>
+                    </button>
+                    <button type="button" class="format-tab" role="tab" aria-selected="false" data-format="legacy">
+                        <span class="format-tab-name">Legacy</span>
+                        <span class="format-tab-syntax">&amp;x&amp;r&amp;r...</span>
+                    </button>
+                    <button type="button" class="format-tab" role="tab" aria-selected="false" data-format="console">
+                        <span class="format-tab-name">Console</span>
+                        <span class="format-tab-syntax">§x§r§r...</span>
+                    </button>
+                    <button type="button" class="format-tab" role="tab" aria-selected="false" data-format="bbcode">
+                        <span class="format-tab-name">BBCode</span>
+                        <span class="format-tab-syntax">[COLOR]</span>
+                    </button>
+                    <button type="button" class="format-tab" role="tab" aria-selected="false" data-format="minimessage">
+                        <span class="format-tab-name">MiniMessage</span>
+                        <span class="format-tab-syntax">&lt;bold&gt;&lt;grad&gt;</span>
+                    </button>
+                    <button type="button" class="format-tab" role="tab" aria-selected="false" data-format="custom">
+                        <span class="format-tab-name">Custom</span>
+                        <span class="format-tab-syntax">Plantilla</span>
+                    </button>
+                </nav>
+
+                <div id="customFormatPanel" class="custom-format-panel is-hidden">
+                    <div class="custom-format-grid">
+                        <div>
+                            <label for="customTemplate">Plantilla de formato:</label>
+                            <input type="text" id="customTemplate" value="&#$rrggbb$f$c" placeholder="&#$rrggbb$f$c">
+                        </div>
+                        <div>
+                            <label for="customBoldCode">Código de negrita ($f):</label>
+                            <input type="text" id="customBoldCode" value="&l" placeholder="&l">
+                        </div>
+                    </div>
+                    <p class="custom-format-hint">Variables: $rrggbb o $hex (color), $1–$6 (dígitos), $f (negrita), $c (carácter).</p>
+                </div>
+            </div>
+
+            <div class="saved-colors-area">
+                <div class="saved-colors-header">
+                    <label class="saved-colors-title">Tus Combinaciones:</label>
+                    <button type="button" class="btn-icon" id="btnGuardarColor">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                            <path d="M5 4h11l3 3v13H5V4z"></path>
+                            <path d="M8 4v5h7V4M8 20v-6h8v6"></path>
+                        </svg>
+                        <span>Guardar Actual</span>
+                    </button>
+                </div>
+                <div class="swatch-container" id="listaDegradados"></div>
+            </div>
+
+            <label for="linea1">Texto:</label>
+            <input type="text" id="linea1" class="input-spaced" placeholder="Ejemplo: protecciones">
+
+            <div class="row">
+                <div class="col-flex">
+                    <label for="c1">Color Izquierdo</label>
+                    <input type="color" id="c1" value="#E89B3C">
+                </div>
+                <div class="col-auto">
+                    <button type="button" class="btn-icon" id="btnInvertir" title="Invertir colores">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                            <path d="M4 9h14l-3-3M20 15H6l3 3"></path>
+                        </svg>
+                        <span>Invertir</span>
+                    </button>
+                </div>
+                <div class="col-flex">
+                    <label for="c2">Color Derecho</label>
+                    <input type="color" id="c2" value="#26B8A6">
+                </div>
+            </div>
+
+            <label class="checkbox-label checkbox-spaced">
+                <input type="checkbox" id="checkNegrita" checked>
+                <span>Texto en Negrita (Bold)</span>
             </label>
-            <span id="loadingMsg">✨ Traduciendo...</span>
-        </div>
 
-        <label for="resultadoTraduccion" style="margin-top: 15px;">Resultado:</label>
-        <input type="text" id="resultadoTraduccion" readonly placeholder="La traducción aparecerá mágicamente aquí...">
-
-        <div class="btn-group">
-            <button class="btn-secondary" id="btnPasarVersalitas">⬇️ Pasar a Versalitas</button>
-            <button class="btn-secondary" id="btnPasarDegradado">⬇️ Pasar a Degradado</button>
-        </div>
-    </div>
-
-    <div class="container" id="symbolsContainer">
-        <h2 id="toggleSymbols"
-            style="cursor: pointer; justify-content: space-between; border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
-            <span>⚔️ Símbolos compatibles con Java y Bedrock</span>
-            <span id="symbolsArrow" style="font-size: 16px; color: var(--text-muted);">▼</span>
-        </h2>
-
-        <div id="symbolsContent">
-            <div style="border-top: 2px solid rgba(0,0,0,0.05); margin-top: 15px; padding-top: 15px;">
-                <p style="font-size: 13px; color: var(--text-muted); margin-top: -5px; margin-bottom: 15px;">Haz clic en
-                    cualquier símbolo para copiarlo.</p>
-
-                <div class="symbol-category">Estrellas</div>
-                <div class="symbol-grid" id="grid-stars"></div>
-
-                <div class="symbol-category">Corazones</div>
-                <div class="symbol-grid" id="grid-hearts"></div>
-
-                <div class="symbol-category">Punteros</div>
-                <div class="symbol-grid" id="grid-arrows"></div>
-
-                <div class="symbol-category">Figuras</div>
-                <div class="symbol-grid" id="grid-shapes"></div>
-
-                <div class="symbol-category">Otros</div>
-                <div class="symbol-grid" id="grid-misc"></div>
+            <label>Previsualización:</label>
+            <div class="preview-box">
+                <span class="preview-tag" id="previewFormatTag">GRADIENT · PLUGINS</span>
+                <span id="vistaPreviaVisual" class="gradient-text">ᴛᴇxᴛᴏ ᴅᴇ ᴇᴊᴇᴍᴘʟᴏ</span>
             </div>
-        </div>
-    </div>
 
-    <div class="container">
-        <h2>📝 Versalitas</h2>
-
-        <label for="textoSimple">Texto a convertir:</label>
-        <textarea id="textoSimple" placeholder="Ejemplo: ★ protecciones ★"></textarea>
-
-        <label for="resultadoSimple">Resultado generado:</label>
-        <textarea id="resultadoSimple" readonly placeholder="★ ᴘʀᴏᴛᴇᴄᴄɪᴏɴᴇs ★"></textarea>
-
-        <button id="btnCopiarTexto">📋 Copiar</button>
-    </div>
-
-    <div class="container">
-        <h2>🎨 Degradados Especiales</h2>
-
-        <div class="saved-colors-area">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <label style="margin:0; font-weight: bold; color: var(--text-main);">Tus Combinaciones:</label>
-                <button class="btn-icon" id="btnGuardarColor">💾 Guardar Actual</button>
+            <div class="output-label-row">
+                <label for="resultadoDegradado">Código Final:</label>
+                <span id="outputCharCount" class="output-meta">0 caracteres</span>
             </div>
-            <div class="swatch-container" id="listaDegradados"></div>
-        </div>
+            <textarea id="resultadoDegradado" class="code-output" readonly rows="3" placeholder="<gradient:#E89B3C:#26B8A6> ..."></textarea>
 
-        <label>Texto:</label>
-        <input type="text" id="linea1" placeholder="Ejemplo: protecciones" style="margin-bottom: 15px;">
+            <button type="button" class="btn-primary btn-spaced" id="btnCopiarDegradado">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11"></rect>
+                    <path d="M5 15H4V4h11v1"></path>
+                </svg>
+                <span>Copiar Código Completo</span>
+            </button>
+        </section>
 
-        <div class="row">
-            <div class="col-flex">
-                <label>Color Izquierdo</label>
-                <input type="color" id="c1" value="#00d2ff">
+        <footer class="site-footer reveal-card">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <span class="footer-logo" aria-hidden="true">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+                            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+                            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path>
+                        </svg>
+                    </span>
+                    <p>Plataforma Web de Mapeo Unicode</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Soporte</a>
+                    <a href="#">Comunidad</a>
+                    <a href="#">Términos</a>
+                </div>
             </div>
-            <div class="col-auto">
-                <button class="btn-icon" id="btnInvertir" title="Invertir colores">🔄 Invertir</button>
+            <div class="footer-bottom">
+                <p>&copy; 2026 &middot; Yoel Hdz.</p>
             </div>
-            <div class="col-flex">
-                <label>Color Derecho</label>
-                <input type="color" id="c2" value="#3a7bd5">
-            </div>
-        </div>
+        </footer>
+    </main>
 
-        <label class="checkbox-label" style="margin-bottom: 20px;">
-            <input type="checkbox" id="checkNegrita" checked>
-            🔠 Texto en Negrita (Bold)
-        </label>
+    <div id="mcToast" class="mc-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-        <label>Previsualización:</label>
-        <div class="preview-box">
-            <span id="vistaPreviaVisual" class="gradient-text">ᴛᴇxᴛᴏ ᴅᴇ ᴇᴊᴇᴍᴘʟᴏ</span>
-        </div>
-
-        <label for="resultadoDegradado">Código Final:</label>
-        <input type="text" id="resultadoDegradado" readonly placeholder="<gradient:#00D2FF:#3A7BD5> ...">
-
-        <button id="btnCopiarDegradado" style="margin-top: 20px;">📋 Copiar Código Completo</button>
-    </div>
-    <footer>
-    <div class="footer-content">
-        <div class="footer-info">
-            <span class="footer-logo">✨</span>
-            <p>Plataforma Web de Mapeo Unicode</p>
-        </div>
-        <div class="footer-links">
-            <a href="#">Soporte</a>
-            <a href="#">Comunidad</a>
-            <a href="#">Términos</a>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <p>&copy; 2026. Yoel Hdz.</p>
-    </div>
-</footer>
     <script src="script.js"></script>
 </body>
-    
 
 </html>
